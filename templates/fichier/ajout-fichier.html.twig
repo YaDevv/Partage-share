@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ parent() }} Ajout Fichier
+{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white text-center">
+                    <h2 class="mb-0">Ajouter votre fichier !</h2>
+                </div>
+                <div class="card-body">
+                    {{ form_start(form) }}
+
+                    <div class="mb-3">
+                        {{ form_label(form.nomOriginal, 'Nom Original') }}
+                        {{ form_widget(form.nomOriginal, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.nomOriginal) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.nomServeur, 'Nom Serveur') }}
+                        {{ form_widget(form.nomServeur, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.nomServeur) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.dateEnvoi, 'Date d\'envoi') }}
+                        {{ form_widget(form.dateEnvoi, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.dateEnvoi) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.extension, 'Extension') }}
+                        {{ form_widget(form.extension, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.extension) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.taille, 'Taille') }}
+                        {{ form_widget(form.taille, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.taille) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.user, 'Utilisateur') }}
+                        {{ form_widget(form.user, {'attr': {'class': 'form-select'}}) }}
+                        {{ form_errors(form.user) }}
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary">Envoyer</button>
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
